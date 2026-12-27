@@ -1,0 +1,193 @@
+{
+  "seed": 190719,
+  "problems": {
+    "train": 1150,
+    "validation": 300,
+    "test": 400
+  },
+  "labels": [
+    "stack",
+    "neither",
+    "left",
+    "right",
+    "other"
+  ],
+  "threshold": 0.56,
+  "trainRows": 5580,
+  "validation": {
+    "all": {
+      "n": 1460,
+      "hints": 1038,
+      "correct": 1031,
+      "wrong": 7,
+      "abstained": 422
+    },
+    "in_scope": {
+      "n": 1186,
+      "hints": 1038,
+      "correct": 1031,
+      "wrong": 7,
+      "abstained": 148
+    },
+    "equivalent": {
+      "n": 243,
+      "hints": 230,
+      "correct": 230,
+      "wrong": 0,
+      "abstained": 13
+    },
+    "slip": {
+      "n": 387,
+      "hints": 290,
+      "correct": 283,
+      "wrong": 7,
+      "abstained": 97
+    },
+    "exact": {
+      "n": 556,
+      "hints": 518,
+      "correct": 518,
+      "wrong": 0,
+      "abstained": 38
+    },
+    "other": {
+      "n": 274,
+      "hints": 0,
+      "correct": 0,
+      "wrong": 0,
+      "abstained": 274
+    }
+  },
+  "test": {
+    "all": {
+      "n": 1944,
+      "hints": 1421,
+      "correct": 1415,
+      "wrong": 6,
+      "abstained": 523
+    },
+    "in_scope": {
+      "n": 1580,
+      "hints": 1419,
+      "correct": 1415,
+      "wrong": 4,
+      "abstained": 161
+    },
+    "exact": {
+      "n": 722,
+      "hints": 688,
+      "correct": 688,
+      "wrong": 0,
+      "abstained": 34
+    },
+    "other": {
+      "n": 364,
+      "hints": 2,
+      "correct": 0,
+      "wrong": 2,
+      "abstained": 362
+    },
+    "equivalent": {
+      "n": 353,
+      "hints": 332,
+      "correct": 332,
+      "wrong": 0,
+      "abstained": 21
+    },
+    "slip": {
+      "n": 505,
+      "hints": 399,
+      "correct": 395,
+      "wrong": 4,
+      "abstained": 106
+    }
+  },
+  "baseline": {
+    "all": {
+      "n": 1944,
+      "hints": 1025,
+      "correct": 1020,
+      "wrong": 5,
+      "abstained": 919
+    },
+    "in_scope": {
+      "n": 1580,
+      "hints": 1025,
+      "correct": 1020,
+      "wrong": 5,
+      "abstained": 555
+    },
+    "exact": {
+      "n": 722,
+      "hints": 688,
+      "correct": 688,
+      "wrong": 0,
+      "abstained": 34
+    },
+    "other": {
+      "n": 364,
+      "hints": 0,
+      "correct": 0,
+      "wrong": 0,
+      "abstained": 364
+    },
+    "equivalent": {
+      "n": 353,
+      "hints": 332,
+      "correct": 332,
+      "wrong": 0,
+      "abstained": 21
+    },
+    "slip": {
+      "n": 505,
+      "hints": 5,
+      "correct": 0,
+      "wrong": 5,
+      "abstained": 500
+    }
+  },
+  "nearest": {
+    "all": {
+      "n": 1944,
+      "hints": 1489,
+      "correct": 1479,
+      "wrong": 10,
+      "abstained": 455
+    },
+    "in_scope": {
+      "n": 1580,
+      "hints": 1484,
+      "correct": 1479,
+      "wrong": 5,
+      "abstained": 96
+    },
+    "exact": {
+      "n": 722,
+      "hints": 688,
+      "correct": 688,
+      "wrong": 0,
+      "abstained": 34
+    },
+    "other": {
+      "n": 364,
+      "hints": 5,
+      "correct": 0,
+      "wrong": 5,
+      "abstained": 359
+    },
+    "equivalent": {
+      "n": 353,
+      "hints": 332,
+      "correct": 332,
+      "wrong": 0,
+      "abstained": 21
+    },
+    "slip": {
+      "n": 505,
+      "hints": 464,
+      "correct": 459,
+      "wrong": 5,
+      "abstained": 41
+    }
+  }
+}

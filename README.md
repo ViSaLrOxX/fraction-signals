@@ -1,0 +1,56 @@
+# Fraction Signals
+
+An offline fraction-addition practice lab for the ForgeHacks AI + Education track. It checks an answer exactly, then offers a possible next step instead of labeling the learner or immediately revealing the solution.
+
+## Version 2
+
+The optional common-denominator check accepts both the smallest and larger valid common multiples, without revealing the sum or changing model scoring. Editing clears stale final-answer feedback and switching exercises clears both fields.
+
+## Run in 15 seconds
+
+Unzip the folder and open **`index.html`** in a browser. No server, API key, account, dependencies or internet connection are needed to use it. Try `3/7` on Problem 1 to see the hint for a likely add-the-denominators mistake plus a counting slip; then try `7/12` or `14/24`. Try `2/4` on Problem 2 to see why the model refuses to guess. Open the worked solution separately if you want it.
+
+## What it does
+
+- Four fraction-addition exercises, with visual fraction strips reflecting the original piece sizes.
+- Exact rational arithmetic accepts an equivalent reduced or unreduced answer. This check never depends on the model.
+- A multiclass logistic regression model predicts plausible patterns in incorrect answers from 13 features, including equivalence to a known shortcut, numerical distance and denominator evidence. It was trained with seeded stochastic gradient descent on simulated mistakes, including scaled representations and small slips.
+- The app offers one of four hints: adding denominators, changing denominators without scaling the numerators, or scaling only one of the numerators. If the evidence is weak, collides with another exact shortcut, or fails an answer-support rule, it gives a general hint rather than guessing.
+- All input stays in the current page. It is not saved or sent. No account, third-party analytics, APIs or hosted models are used.
+
+## Evaluation
+
+Exercise groups are disjoint: 1,150 training, 300 validation, 400 held-out test. Mirrored forms of a given exercise stay in the same split. Validation selects a confidence threshold before checking the test split. The release weights are embedded in `index.html`.
+
+| Method | Correct targeted hints | Incorrect targeted hints | No targeted hint | Total |
+|---|---:|---:|---:|---:|
+| Exact shortcut match | 1,020 | 5 | 919 | 1,944 |
+| Exact or unique one-step match | 1,479 | 10 | 455 | 1,944 |
+| Fraction Signals | 1,415 | 6 | 523 | 1,944 |
+
+The model offered 395 correct targeted hints on the 505 simulated counting-slip answers, compared with zero for the exact-only baseline and 459 for the one-step baseline. The one-step baseline gave more correct hints overall, while the model gave fewer incorrect ones; the prototype trades coverage for more cautious feedback. The numbers apply only to these scripted mistakes. The test's 364 out-of-pattern controls were deliberately selected to be far from known shortcuts and are not proof that the model will abstain on unfamiliar work from students. An answer can have many causes and this data does not show that the tool improves learning.
+
+## Rebuild and test
+
+Requires Node.js 18+ for development. There are no JavaScript dependencies.
+
+```sh
+node train.mjs       # regenerates weights.js and metrics.json
+node build.mjs       # packages the CSS, model, and interface into index.html
+node test.mjs        # checks 11,025 exact fraction cases, diagnosis and parser regressions
+```
+
+For the optional file:// browser smoke test, use Python with Playwright and a local Chromium executable:
+
+```sh
+python -m pip install playwright
+CHROME_BIN=/path/to/chromium python browser-test.py
+```
+
+This checks the app offline at 1280, 390 and 320 px and screenshots the actual browser. The locally generated screenshots and demo clip are separate review assets.
+
+## Scope and credit
+
+New prototype created during the December 2026 event. No previous ForgeHacks submission was reused in this build. AI coding assistance was used to build, test and document the prototype; the classifier inside the product is separate. The training generator and weights are included. There are no student records, third-party assets or datasets in this bundle.
+
+Official rules: https://forgehacks-december-2026.devpost.com/rules

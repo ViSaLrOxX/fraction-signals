@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Fraction Signals | Practice Lab</title><!--style--></head>
+<body>
+<div class="shell">
+<header class="mast"><a class="brand" href="#practice"><span class="brandmark" aria-hidden="true">÷</span><span>Fraction Signals</span></a><span class="header-tag"><span></span> OFFLINE PRACTICE LAB</span></header>
+<main id="practice">
+  <div class="intro"><p class="eyebrow"><span></span> LEARN BY TRYING</p><h1>Find the step<br><em>that went sideways.</em></h1><p class="subtitle">Add two fractions. Get a hint based on what you tried, without giving away the answer.</p></div>
+  <div class="columns">
+  <section class="card work" aria-labelledby="ex-title">
+    <div class="card-top"><div><p class="eyebrow" id="level-name">PRACTICE / 01</p><h2 id="ex-title">Add the fractions</h2></div><div class="steps" id="steps" aria-label="Choose a practice problem"></div></div>
+    <div class="equation" id="question"></div>
+    <details class="den-step" id="den-step"><summary>Try a common denominator first</summary><form id="den-form"><label for="denominator">A denominator both fractions can use</label><div class="reply"><input id="denominator" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="den-feedback"><button type="submit" class="small">Check denominator</button></div><p id="den-feedback" aria-live="polite">Look for a positive multiple of both denominators.</p></form></details>
+    <form id="answer-form"><label for="answer">Your answer</label><div class="reply"><input id="answer" name="answer" type="text" maxlength="13" placeholder="e.g. 3/8" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="answer-help"><button class="primary" type="submit">Check my answer <span aria-hidden="true">↗</span></button></div><p class="tiny" id="answer-help">Enter a fraction, like 3/8, or a whole number.</p></form>
+    <div id="feedback" class="feedback" aria-live="polite"><p class="eyebrow">READY WHEN YOU ARE</p><p>What do you get when you add the two fractions?</p></div>
+    <div class="actions"><button class="small" id="show-work" type="button" aria-expanded="false" aria-controls="worked">Show a worked solution</button><button class="small" id="next" type="button">Next problem <span aria-hidden="true">→</span></button></div>
+    <div id="worked" class="worked" hidden></div>
+  </section>
+  <aside class="sidebar">
+    <section class="card map" aria-labelledby="map-title"><p class="eyebrow">PIECE SIZE</p><h2 id="map-title">Same whole. Different cuts.</h2><p>These strips show the two starting fractions. Before adding, make every piece the same size.</p><div id="bars"></div><p class="map-note">Each full strip represents one whole.</p></section>
+    <section class="card sample" aria-labelledby="sample-title"><p class="eyebrow">QUICK DEMO</p><h2 id="sample-title">Try an example answer</h2><div id="samples" class="chips"></div></section>
+  </aside>
+  </div>
+  <details class="about"><summary>How the hint model works</summary><div><p>A small model trained on simulated answers compares four common fraction shortcuts. It can flag a likely next step or say when it can't tell. It doesn't diagnose a learner. Correctness is checked separately with exact arithmetic.</p><p>Held-out synthetic examples only: 1,415 correct targeted hints, 6 incorrect targeted hints, and 523 abstentions across 1,944 attempts. Real student accuracy is unknown. No answer is saved or sent.</p></div></details>
+</main>
+<footer><span>FRACTION SIGNALS / FORGEHACKS PROTOTYPE</span><span>FRACTION ADDITION · AI + EDUCATION</span></footer>
+</div><!--script--></body></html>

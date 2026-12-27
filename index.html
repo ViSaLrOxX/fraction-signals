@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Fraction Signals | Practice Lab</title><style>:root{--paper:#f8f7f2;--ink:#172827;--quiet:#425b57;--line:#dce2d9;--pine:#06483e;--green:#c9edb8;--soft:#eaf3e5;--white:#fff;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}button,input{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #147663;outline-offset:3px} [hidden]{display:none!important}
+.shell{max-width:1160px;margin:auto;padding:0 36px}.mast{height:75px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:16px}.brand{text-decoration:none;display:inline-flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.03em;font-size:20px}.brandmark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--green);background:var(--pine);font-size:26px;font-family:var(--serif);line-height:1}.header-tag,.eyebrow,footer{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--quiet)}.header-tag{white-space:nowrap}.header-tag span,.intro .eyebrow span{width:8px;height:8px;background:#278166;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}.intro{padding:35px 0 25px}.eyebrow{margin:0 0 4px}.intro h1{font:normal clamp(42px,6vw,77px)/.98 var(--serif);letter-spacing:-.065em;margin:8px 0 15px}.intro h1 em{font-weight:400;color:var(--pine)}.subtitle{color:var(--quiet);margin:0;max-width:560px}.columns{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:start;gap:20px}.card{border:1px solid var(--line);border-radius:20px;background:white;box-shadow:0 5px 15px #122a1810}.work{padding:22px 26px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:9px}.card h2{font:normal 28px/1.12 var(--serif);letter-spacing:-.035em;margin:0}.steps{display:flex;gap:4px}.steps button{border:1px solid var(--line);color:var(--pine);background:var(--white);min-width:31px;min-height:32px;border-radius:9px;font-size:12px;font-weight:750}.steps button[aria-current=true]{background:var(--pine);color:white;border-color:var(--pine)}.equation{display:flex;align-items:center;justify-content:center;gap:21px;background:#f4f7ef;border:1px solid var(--line);border-radius:12px;margin:16px 0 14px;padding:13px;min-height:100px;font:normal 36px/1.1 var(--serif);color:var(--pine)}.fraction{display:inline-grid;place-items:center;min-width:29px;text-align:center}.fraction span:first-child{border-bottom:1.5px solid currentColor;min-width:100%;padding:0 3px 3px}.fraction span:last-child{padding-top:2px}.question-mark{color:#5f7365}.work label{font-weight:720;display:block;margin-bottom:5px;font-size:14px}.reply{display:flex;gap:8px}.reply input{min-width:0;width:100%;border:1px solid #a7b8ab;border-radius:9px;padding:9px 12px;color:var(--ink)}.reply input[aria-invalid=true]{border:2px solid #a64334}.primary{flex-shrink:0;border:1px solid var(--pine);background:var(--pine);color:white;border-radius:9px;padding:9px 13px;font-weight:720}.primary:hover,.steps button[aria-current=true]:hover{background:#0c5b4d}.primary span{margin-left:4px}.tiny{margin:5px 0 0;color:var(--quiet);font-size:12px}.feedback{border:1px solid #c4dbcc;border-radius:11px;background:#e8f3eb;padding:12px 14px;margin:14px 0 9px;min-height:90px}.feedback .eyebrow{color:var(--pine);margin-bottom:2px}.feedback h3,.feedback p{margin:0}.feedback h3{font-size:16px}.feedback p:last-child{font-size:14px}.feedback[data-kind=uncertain]{background:#faf3e4;border-color:#e1d6b8}.feedback[data-kind=invalid]{background:#fcefe8;border-color:#efd0c0}.feedback[data-kind=correct]{background:var(--soft)}.actions{display:flex;justify-content:space-between;gap:8px}.small{border:0;background:none;color:var(--pine);font-size:13px;font-weight:750;min-height:36px;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:0 2px}.worked{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.worked p{font-size:14px;margin:4px 0}.sidebar{display:grid;gap:15px}.map{background:var(--pine);color:white;padding:21px 24px}.map .eyebrow,.map-note{color:#bfe3b4}.map>p:not(.eyebrow){margin:9px 0 0;font-size:14px}.map-note{font-size:11px!important}.strips{margin-top:15px;display:grid;gap:9px}.strip{display:grid;grid-template-columns:32px 1fr;align-items:center;gap:9px}.strip strong{font-size:13px}.squares{display:flex;gap:3px;min-width:0}.squares span{height:21px;flex:1;background:#1b6154;border:1px solid #77a197;border-radius:3px}.squares span.fill{background:var(--green);border-color:var(--green)}.sample{padding:16px 24px}.sample h2{font-size:23px}.chips{display:flex;gap:6px;flex-wrap:wrap;padding-top:9px}.chips button{border:1px solid #b7caba;background:#f2f7ee;color:var(--pine);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:660}.chips button:hover{background:var(--green)}.about{margin:15px 0 22px;border-bottom:1px solid var(--line);padding:3px 0 9px;color:var(--quiet);font-size:14px}.about summary{cursor:pointer;font-weight:700;color:var(--pine);line-height:1.6}.about p{max-width:780px;margin:5px 0}footer{display:flex;justify-content:space-between;gap:14px;margin:0 0 18px;font-size:10px}
+@media(max-width:740px){.shell{padding:0 20px}.intro{padding:28px 0 20px}.columns{grid-template-columns:1fr;gap:13px}.sidebar{gap:13px}.mast{height:58px}.header-tag{font-size:9px;letter-spacing:.07em}.intro h1{font-size:clamp(43px,9vw,64px)}.card h2{font-size:25px}.work,.map,.sample{padding:16px 18px}.equation{margin:13px 0 11px}.brand{font-size:18px}}
+@media(max-width:360px){.shell{padding:0 14px}.work,.map,.sample{padding:14px}.reply{flex-wrap:wrap}.primary{width:100%}.steps{gap:2px}.steps button{min-width:26px}.brand{font-size:16px}.header-tag{font-size:8px}footer{flex-direction:column;gap:4px}}
+.brand>span:last-child{white-space:nowrap}.brandmark{flex:0 0 34px}@media(max-width:360px){.mast{gap:8px}.brand{gap:7px}.brandmark{flex-basis:28px;width:28px;height:28px}.header-tag{letter-spacing:.035em}}
+@media(max-width:360px){.header-tag{white-space:normal;max-width:80px;text-align:right;line-height:1.2}}
+
+.den-step{margin:0 0 16px;padding:12px;border:1px solid #c4c9dc;border-radius:12px}.den-step summary{cursor:pointer;font-weight:650}.den-step form{margin-top:10px}.den-step p{margin:.5rem 0 0;font-size:.9rem}.den-step .reply input{min-width:0}.den-step .reply button{white-space:normal}
+.den-step .reply{grid-template-columns:minmax(0,1fr) auto}.den-step .reply button{text-align:center;padding-inline:.8rem}@media(max-width:490px){.den-step .reply{grid-template-columns:1fr}.den-step .reply button{justify-self:start;padding-inline:0;text-align:left}}
+</style></head>
+<body>
+<div class="shell">
+<header class="mast"><a class="brand" href="#practice"><span class="brandmark" aria-hidden="true">÷</span><span>Fraction Signals</span></a><span class="header-tag"><span></span> OFFLINE PRACTICE LAB</span></header>
+<main id="practice">
+  <div class="intro"><p class="eyebrow"><span></span> LEARN BY TRYING</p><h1>Find the step<br><em>that went sideways.</em></h1><p class="subtitle">Add two fractions. Get a hint based on what you tried, without giving away the answer.</p></div>
+  <div class="columns">
+  <section class="card work" aria-labelledby="ex-title">
+    <div class="card-top"><div><p class="eyebrow" id="level-name">PRACTICE / 01</p><h2 id="ex-title">Add the fractions</h2></div><div class="steps" id="steps" aria-label="Choose a practice problem"></div></div>
+    <div class="equation" id="question"></div>
+    <details class="den-step" id="den-step"><summary>Try a common denominator first</summary><form id="den-form"><label for="denominator">A denominator both fractions can use</label><div class="reply"><input id="denominator" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="den-feedback"><button type="submit" class="small">Check denominator</button></div><p id="den-feedback" aria-live="polite">Look for a positive multiple of both denominators.</p></form></details>
+    <form id="answer-form"><label for="answer">Your answer</label><div class="reply"><input id="answer" name="answer" type="text" maxlength="13" placeholder="e.g. 3/8" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="answer-help"><button class="primary" type="submit">Check my answer <span aria-hidden="true">↗</span></button></div><p class="tiny" id="answer-help">Enter a fraction, like 3/8, or a whole number.</p></form>
+    <div id="feedback" class="feedback" aria-live="polite"><p class="eyebrow">READY WHEN YOU ARE</p><p>What do you get when you add the two fractions?</p></div>
+    <div class="actions"><button class="small" id="show-work" type="button" aria-expanded="false" aria-controls="worked">Show a worked solution</button><button class="small" id="next" type="button">Next problem <span aria-hidden="true">→</span></button></div>
+    <div id="worked" class="worked" hidden></div>
+  </section>
+  <aside class="sidebar">
+    <section class="card map" aria-labelledby="map-title"><p class="eyebrow">PIECE SIZE</p><h2 id="map-title">Same whole. Different cuts.</h2><p>These strips show the two starting fractions. Before adding, make every piece the same size.</p><div id="bars"></div><p class="map-note">Each full strip represents one whole.</p></section>
+    <section class="card sample" aria-labelledby="sample-title"><p class="eyebrow">QUICK DEMO</p><h2 id="sample-title">Try an example answer</h2><div id="samples" class="chips"></div></section>
+  </aside>
+  </div>
+  <details class="about"><summary>How the hint model works</summary><div><p>A small model trained on simulated answers compares four common fraction shortcuts. It can flag a likely next step or say when it can't tell. It doesn't diagnose a learner. Correctness is checked separately with exact arithmetic.</p><p>Held-out synthetic examples only: 1,415 correct targeted hints, 6 incorrect targeted hints, and 523 abstentions across 1,944 attempts. Real student accuracy is unknown. No answer is saved or sent.</p></div></details>
+</main>
+<footer><span>FRACTION SIGNALS / FORGEHACKS PROTOTYPE</span><span>FRACTION ADDITION · AI + EDUCATION</span></footer>
+</div><script>
+'use strict';
+// Generated by node train.mjs.
+globalThis.FRACTION_MODEL={"weights":[[-0.2560505538,2.0235435505,3.9158436903,5.1555806549,-0.0697693146,-0.1782584849,-1.4646752264,-0.8682890924,1.0561030667,-1.4646752264,-1.2765539533,1.0667440032,-1.4646752264],[-1.3519587183,-0.7056126966,0.0432358209,-1.5842476608,-1.5973811787,9.5585046874,0.5941668369,0.2196311969,-2.2882775399,0.5941668369,1.0242512421,-1.8702281308,0.5941668369],[-1.7244820839,-0.2271503471,-0.0573788407,-1.7422402269,-0.0204934368,-1.6998433809,0.7299734152,-1.3743011681,8.9874205619,0.7299734152,2.6968549924,-1.7683012962,0.7299734152],[-2.11480566,-0.0679778986,-0.3245580982,-1.6168397581,1.9054814698,-1.7783271553,0.8538932405,2.2161624181,-1.3930386264,0.8538932405,-2.1714657781,9.2229028063,0.8538932405],[5.447297016,-1.0228026082,-3.5771425723,-0.2122530092,-0.2178375398,-5.9020756663,-0.7133582662,-0.1932033545,-6.3622074623,-0.7133582662,-0.2730865031,-6.6511173825,-0.7133582662]],"threshold":0.56,"version":1};
+
+const patterns = [
+  {key:'stack', name:'Adding the denominators', hint:'The denominator names the size of one piece. Adding two amounts does not add their piece sizes. Rename both fractions with the same denominator first.'},
+  {key:'neither', name:'Renaming without resizing the counts', hint:'When a denominator changes, multiply its numerator by the same factor. Try renaming both fractions before you add the counts.'},
+  {key:'left', name:'Resizing only the first numerator', hint:'Check the second fraction. If you changed its denominator, did you scale its numerator by the same factor?'},
+  {key:'right', name:'Resizing only the second numerator', hint:'Check the first fraction. If you changed its denominator, did you scale its numerator by the same factor?'},
+  {key:'other',name:'No clear single pattern',hint:'Start with one common denominator. Rewrite each fraction separately, then add only the numerators.'}
+];
+function gcd(a,b){return b ? gcd(b,a%b) : Math.abs(a)}
+const simplify = ([a,b]) => [a/gcd(a,b),b/gcd(a,b)];
+const eq = ([a,b],[c,d]) => a*d===b*c;
+const delta = ([a,b],[c,d]) => Math.abs(a*d-b*c)/(b*d);
+function parse(raw){
+  const m = raw.trim().match(/^(\d{1,4})\s*(?:\/\s*(\d{1,4}))?$/);
+  if(!m) return null;
+  const a = +m[1], b = +(m[2]??'1');
+  return b ? [a,b] : null;
+}
+function commonDenominator(raw,b,d){
+  const trimmed=raw.trim();
+  if(!/^\d{1,4}$/.test(trimmed)||Number(trimmed)===0) return {kind:'invalid'};
+  const n=Number(trimmed), least=b*d/gcd(b,d);
+  if(n%b!==0 || n%d!==0) return {kind:'not-common'};
+  return {kind:n===least?'least':'common'};
+}
+function equations([a,b,c,d]){
+  const common = b*d/gcd(b,d), x=a*(common/b), y=c*(common/d);
+  return {common,x,y,correct:[x+y,common], candidates:[[a+c,b+d],[a+c,common],[x+c,common],[a+y,common]]};
+}
+function features(p,r){
+  const {candidates,common}=equations(p);
+  return [1,...candidates.flatMap(q=>[Number(eq(r,q)),Math.exp(-common*delta(r,q)),Number(r[1]===q[1])])];
+}
+function scores(weights, input){
+  const raw=weights.map(row=>row.reduce((n,w,i)=>n+w*input[i],0)), top=Math.max(...raw);
+  const exps=raw.map(x=>Math.exp(x-top)), z=exps.reduce((a,b)=>a+b,0);
+  return exps.map(x=>x/z);
+}
+function baseline(p,r){
+  const {correct,candidates}=equations(p);
+  if(eq(correct,r)) return -2;
+  const same=candidates.map((q,i)=>eq(q,r)?i:-1).filter(i=>i>=0);
+  return same.length===1 ? same[0] : -1;
+}
+function nearest(p,r){
+  const known=baseline(p,r);
+  if(known!==-1)return known;
+  const {candidates}=equations(p);
+  if(candidates.filter(q=>eq(q,r)).length>1)return -1;
+  const match=candidates.map((q,i)=>q[1]===r[1]&&Math.abs(q[0]-r[0])===1?i:-1).filter(i=>i>=0);
+  return match.length===1?match[0]:-1;
+}
+function diagnose(p,r,model){
+  const {correct,candidates}=equations(p);
+  if(eq(correct,r)) return {kind:'correct'};
+  if(candidates.filter(q=>eq(q,r)).length>1) return {kind:'uncertain',reason:'Your answer fits more than one shortcut. Check both fraction rewrites.'};
+  const score=scores(model.weights,features(p,r));
+  const ranked=score.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s); const [first,next] = ranked;
+  const pick=candidates[first.i];
+  const supported=pick&&(eq(pick,r)||(r[1]===pick[1]&&Math.abs(r[0]-pick[0])===1));
+  if(!supported || first.s<model.threshold || first.s-next.s<0.24) return {kind:'uncertain',reason:'There is not enough evidence to name one likely mistake.'};
+  return {kind:'hint',pattern:patterns[first.i],label:first.i};
+}
+
+const exercises=[
+  {p:[1,3,1,4], samples:[['2/7','Add tops and bottoms'],['3/7','Same shortcut + slip'],['2/5','Unclear answer'],['7/12','Correct answer']]},
+  {p:[1,4,1,2], samples:[['2/4','Ambiguous shortcut'],['3/4','Correct answer'],['4/17','Unclear answer']]},
+  {p:[1,2,2,3], samples:[['3/6','Skip resizing'],['5/6','Ambiguous shortcut'],['7/6','Correct answer']]},
+  {p:[2,5,3,4], samples:[['17/20','Resize only the second'],['5/9','Add tops and bottoms'],['23/20','Correct answer']]}
+];
+const get=id=>document.getElementById(id);
+const frac=(a,b)=>`<span class="fraction" aria-hidden="true"><span>${a}</span><span>${b}</span></span>`;
+let index=0;
+function render(i,focus=false){
+  index=(i+exercises.length)%exercises.length;
+  const {p:[a,b,c,d],samples}=exercises[index];
+  get('level-name').textContent=`PRACTICE / ${String(index+1).padStart(2,'0')}`;
+  get('steps').innerHTML=exercises.map((_,j)=>`<button type="button" aria-label="Problem ${j+1}"${j===index?' aria-current="true"':''}>${j+1}</button>`).join('');
+  get('steps').querySelectorAll('button').forEach((el,j)=>el.addEventListener('click',()=>render(j,true)));
+  get('question').innerHTML=`${frac(a,b)}<span aria-hidden="true">+</span>${frac(c,d)}<span aria-hidden="true">=</span><span aria-hidden="true" class="question-mark">?</span>`;
+  get('question').setAttribute('role','img');get('question').setAttribute('aria-label',`${a} over ${b} plus ${c} over ${d} equals what?`);
+  get('bars').innerHTML=`<div class="strips">${[[a,b],[c,d]].map(([n,den])=>`<div class="strip" role="img" aria-label="${n} of ${den} equal pieces filled"><strong aria-hidden="true">${n}/${den}</strong><div class="squares" aria-hidden="true">${Array.from({length:den},(_,j)=>`<span class="${j<n?'fill':''}"></span>`).join('')}</div></div>`).join('')}</div>`;
+  get('samples').innerHTML=samples.map(([r,title])=>`<button type="button" data-value="${r}" title="${title}" aria-label="Try ${r}">${r}</button>`).join('');
+  get('samples').querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>{get('answer').value=el.dataset.value; check();get('answer').focus({preventScroll:true});if(!isVisible(get('feedback')))get('feedback').scrollIntoView({block:'nearest'});}));
+  get('answer').value='';get('answer').removeAttribute('aria-invalid');
+  get('worked').hidden=true;get('worked').textContent='';get('show-work').textContent='Show a worked solution';get('show-work').setAttribute('aria-expanded','false');
+  ready();
+  get('den-step').open=false; get('denominator').value=''; clearDen();
+  if(focus)get('answer').focus({preventScroll:true});
+}
+function ready(){
+  get('answer').removeAttribute('aria-invalid');
+  const feedback=get('feedback');
+  if(feedback.dataset.kind==='ready') return;
+  feedback.dataset.kind='ready';
+  feedback.innerHTML='<p class="eyebrow">READY WHEN YOU ARE</p><p>What do you get when you add the two fractions?</p>';
+}
+function clearDen(){
+  get('denominator').removeAttribute('aria-invalid');
+  const note=get('den-feedback'), text='Look for a positive multiple of both denominators.';
+  if(note.textContent!==text) note.textContent=text;
+}
+get('answer').addEventListener('input',ready);
+get('denominator').addEventListener('input',clearDen);
+get('den-form').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const [,b,,d]=exercises[index].p, field=get('denominator');
+  const {kind}=commonDenominator(field.value,b,d);
+  const notes={invalid:'Enter a positive whole number of up to four digits.', 'not-common':`That number is not a multiple of both ${b} and ${d}.`, least:'That is the smallest common denominator. Rename each fraction before adding.', common:'That works. It is a common denominator, even though there is a smaller one.'};
+  if(kind==='invalid') field.setAttribute('aria-invalid','true'); else field.removeAttribute('aria-invalid');
+  get('den-feedback').textContent=notes[kind];
+});
+function isVisible(el){const r=el.getBoundingClientRect();return r.bottom<=innerHeight && r.top>=0}
+function check(){
+  const field=get('answer'),feedback=get('feedback');const r=parse(field.value);
+  if(!r){field.setAttribute('aria-invalid','true');feedback.dataset.kind='invalid';feedback.innerHTML='<p class="eyebrow">CHECK YOUR FORMAT</p><p>Enter a whole number or a fraction such as 3/8. The denominator must be greater than zero.</p>';return;}
+  field.removeAttribute('aria-invalid');
+  const result=diagnose(exercises[index].p,r,globalThis.FRACTION_MODEL);feedback.dataset.kind=result.kind;
+  if(result.kind==='correct') feedback.innerHTML='<p class="eyebrow">EXACT ARITHMETIC</p><h3>Correct.</h3><p>Your answer has the same value as the sum. You can go to the next problem.</p>';
+  if(result.kind==='hint') feedback.innerHTML=`<p class="eyebrow">MODEL HINT · LIKELY PATTERN</p><h3>${result.pattern.name}</h3><p>${result.pattern.hint}</p>`;
+  if(result.kind==='uncertain') feedback.innerHTML=`<p class="eyebrow">MODEL HELD BACK</p><h3>No clear single mistake</h3><p>${result.reason} Try rewriting both fractions using a common denominator.</p>`;
+}
+get('answer-form').addEventListener('submit',ev=>{ev.preventDefault();check()});
+get('next').addEventListener('click',()=>render(index+1,true));
+get('show-work').addEventListener('click',()=>{
+  const p=exercises[index].p,[a,b,c,d]=p,{x,y,common}=equations(p),[n,den]=simplify([x+y,common]);
+  const button=get('show-work'), panel=get('worked'), open=panel.hidden;
+  panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.textContent=open?'Hide worked solution':'Show a worked solution';
+  if(open){panel.innerHTML=`<p><strong>1. Find a shared denominator:</strong> ${common} is a multiple of ${b} and ${d}.</p><p><strong>2. Rename each fraction:</strong> ${a}/${b} = ${x}/${common}, and ${c}/${d} = ${y}/${common}.</p><p><strong>3. Add the counts:</strong> (${x} + ${y})/${common} = ${x+y}/${common}${den!==common?` = ${den===1?n:`${n}/${den}`}`:''}.</p>`; if(!isVisible(panel))panel.scrollIntoView({block:'nearest'});}
+});
+render(0);
+</script></body></html>
