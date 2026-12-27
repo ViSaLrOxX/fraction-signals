@@ -12,7 +12,7 @@ const problem=[1,3,1,4];
   const d=diagnose(problem,answer,model);assert.equal(d.kind,kind);assert.equal(d.label,label);
 });
 assert.equal(baseline(problem,[3,7]),-1);
-assert.match(diagnose([1,4,1,2],[2,4],model).reason,/more than one/);
+assert.match(diagnose([1,4,1,2],[2,4],model).reason,/started with|more than one/);
 assert.match(diagnose([1,2,1,3],[1,2],model).reason,/started with/);
 assert.equal(diagnose([1,2,1,3],[1,2],model).kind,'uncertain');
 assert.equal(diagnose([1,2,1,3],[2,12],model,12).kind,'hint');
@@ -46,3 +46,20 @@ for (const p of [[1,3,1,4],[1,4,1,2],[1,2,2,3],[2,5,3,4]]) {
   assert.deepEqual(parse(correct.join('/')),correct);
   assert.equal(diagnose(p,correct,null).kind,'correct');
 }
+// one exact candidate match is named without asking the model, unless it is also an addend
+assert.equal(diagnose([1,3,1,4],[5,12],model,12).kind,'hint');
+assert.equal(diagnose([1,3,1,4],[5,12],model,12).label,2);
+assert.equal(diagnose([1,3,1,4],[5,12],model,12).pattern.name,'Resizing only the first numerator');
+// when the denominator is one fraction's own denominator, that fraction needs no rescaling,
+// so its "mistake" candidate does not exist and cannot be named
+// 1/4 already has denominator 4, so only the right-hand "rescale" mistake disappears
+assert.equal(equations([1,2,1,4],4).candidates[3],null);
+assert.equal(equations([1,2,1,4],4).candidates[2]!==null,true);
+// and mirrored: 1/4 is the first fraction here, so the left-hand one disappears
+assert.equal(equations([1,4,1,2],4).candidates[2],null);
+assert.equal(equations([1,4,1,2],4).candidates[3]!==null,true);
+assert.equal(equations([1,2,1,4],8).candidates[2]!==null,true);
+// a zero denominator never reaches the arithmetic
+assert.equal(parse('0/0'),null);
+assert.equal(parse('1/0000'),null);
+console.log('Passed: exact-match precedence, denominator-specific candidates and zero-denominator rejection.');

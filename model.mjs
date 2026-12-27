@@ -7,8 +7,8 @@ export const patterns = [
 ];
 export function gcd(a,b){return b ? gcd(b,a%b) : Math.abs(a)}
 export const simplify = ([a,b]) => [a/gcd(a,b),b/gcd(a,b)];
-const eq = ([a,b],[c,d]) => a*d===b*c;
-const delta = ([a,b],[c,d]) => Math.abs(a*d-b*c)/(b*d);
+const eq = (q,r) => !!q && !!r && q[0]*r[1]===q[1]*r[0];
+const delta = (q,r) => !q || !r ? 1 : Math.abs(q[0]*r[1]-q[1]*r[0])/(q[1]*r[1]);
 export function parse(raw){
   const m = raw.trim().match(/^(\d{1,4})\s*(?:\/\s*(\d{1,4}))?$/);
   if(!m) return null;
@@ -27,11 +27,15 @@ export function equations([a,b,c,d], denominator){
   // a learner may choose any common multiple; grade their mistake at the denominator they used
   const common = Number.isInteger(denominator) && denominator > 0 && denominator % b === 0 && denominator % d === 0 ? denominator : least;
   const x=a*(common/b), y=c*(common/d);
-  return {common,x,y,correct:[x+y,common], candidates:[[a+c,b+d],[a+c,common],[x+c,common],[a+y,common]]};
+  // When the denominator is one fraction's own denominator, rescaling only that fraction is the
+  // correct procedure, so its "mistake" candidate does not exist at that denominator.
+  const leftOnly = common===b ? null : [x+c,common];
+  const rightOnly = common===d ? null : [a+y,common];
+  return {common,x,y,correct:[x+y,common], candidates:[[a+c,b+d],[a+c,common],leftOnly,rightOnly]};
 }
 export function features(p,r,denominator){
   const {candidates,common}=equations(p,denominator);
-  return [1,...candidates.flatMap(q=>[Number(eq(r,q)),Math.exp(-common*delta(r,q)),Number(r[1]===q[1])])];
+  return [1,...candidates.flatMap(q=>q?[Number(eq(r,q)),Math.exp(-common*delta(r,q)),Number(r[1]===q[1])]:[0,0,0])];
 }
 export function scores(weights, input){
   const raw=weights.map(row=>row.reduce((n,w,i)=>n+w*input[i],0)), top=Math.max(...raw);
@@ -56,9 +60,12 @@ export function diagnose(p,r,model,denominator){
   const [a,b,c,d]=p;
   const {correct,candidates}=equations(p,denominator);
   if(eq(correct,r)) return {kind:'correct'};
-  if(candidates.filter(q=>eq(q,r)).length>1) return {kind:'uncertain',reason:'Your answer fits more than one shortcut. Check both fraction rewrites.'};
+  const exact=candidates.map((q,i)=>eq(q,r)?i:-1).filter(i=>i>=0);
+  if(exact.length>1) return {kind:'uncertain',reason:'Your answer fits more than one shortcut. Check both fraction rewrites.'};
   // repeating one of the starting fractions is not evidence of a scaling mistake
   if(eq(r,[a,b])||eq(r,[c,d])) return {kind:'uncertain',reason:'That is one of the fractions you started with. Add the two fractions before you check.'};
+  // one exact candidate match decides it; the model is only needed when nothing matches exactly
+  if(exact.length===1) return {kind:'hint',pattern:patterns[exact[0]],label:exact[0]};
   const score=scores(model.weights,features(p,r,denominator));
   const ranked=score.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s); const [first,next] = ranked;
   const pick=candidates[first.i];

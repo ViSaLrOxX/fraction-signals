@@ -46,6 +46,8 @@ get('den-form').addEventListener('submit',ev=>{
   const notes={invalid:'Enter a positive whole number of up to four digits.', 'not-common':`That number is not a multiple of both ${b} and ${d}.`, least:'That is the smallest common denominator. Rename each fraction before adding.', common:'That works. It is a common denominator, even though there is a smaller one.'};
   if(kind==='invalid') field.setAttribute('aria-invalid','true'); else field.removeAttribute('aria-invalid');
   chosenDen=(kind==='least'||kind==='common')?Number(field.value):null;
+  // a hint shown at the old denominator is stale once the denominator changes
+  if(kind==='least'||kind==='common') ready();
   get('den-feedback').textContent=notes[kind];
 });
 function isVisible(el){const r=el.getBoundingClientRect();return r.bottom<=innerHeight && r.top>=0}

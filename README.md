@@ -15,6 +15,14 @@ Two changes, both from an independent review of the hint model.
 
 Note that 4/12 on 1/3 + 1/4 now abstains: it is the left-numerator-only shortcut and also exactly the first addend, so the evidence is genuinely ambiguous.
 
+### Second review round
+
+- **An exact match now decides on its own.** If the answer equals exactly one shortcut candidate, that shortcut is named directly instead of being put through the model's threshold and margin. The model is only consulted for answers that match no candidate exactly, which is the case it was trained for. Before, a clear exact match could be lost to a confidence rule or overridden by a one-away neighbour.
+- **A fraction that already has the chosen denominator needs no rescaling.** When the learner's denominator equals one fraction's own denominator, "rescaled only that numerator" is the correct procedure rather than a mistake, so that candidate is removed at that denominator and can no longer be named. With 1/2 + 1/4 at denominator 4, the left-hand candidate no longer exists.
+- **A hint does not survive a denominator change.** Changing the common denominator after checking an answer resets the feedback to its ready state, because the previous hint was computed against a different denominator.
+
+The repeated-addend abstention still runs before any hint is named, so a value that is both a shortcut answer and one of the starting fractions stays unclaimed.
+
 ## Run in 15 seconds
 
 Unzip the folder and open **`index.html`** in a browser. No server, API key, account, dependencies or internet connection are needed to use it. Try `3/7` on Problem 1 to see the hint for a likely add-the-denominators mistake plus a counting slip; then try `7/12` or `14/24`. Try `2/4` on Problem 2 to see why the model refuses to guess. Open the worked solution separately if you want it.
