@@ -6,7 +6,7 @@ const exercises=[
 ];
 const get=id=>document.getElementById(id);
 const frac=(a,b)=>`<span class="fraction" aria-hidden="true"><span>${a}</span><span>${b}</span></span>`;
-let index=0;
+let index=0, chosenDen=null;
 function render(i,focus=false){
   index=(i+exercises.length)%exercises.length;
   const {p:[a,b,c,d],samples}=exercises[index];
@@ -21,7 +21,7 @@ function render(i,focus=false){
   get('answer').value='';get('answer').removeAttribute('aria-invalid');
   get('worked').hidden=true;get('worked').textContent='';get('show-work').textContent='Show a worked solution';get('show-work').setAttribute('aria-expanded','false');
   ready();
-  get('den-step').open=false; get('denominator').value=''; clearDen();
+  chosenDen=null; get('den-step').open=false; get('denominator').value=''; clearDen();
   if(focus)get('answer').focus({preventScroll:true});
 }
 function ready(){
@@ -32,6 +32,7 @@ function ready(){
   feedback.innerHTML='<p class="eyebrow">READY WHEN YOU ARE</p><p>What do you get when you add the two fractions?</p>';
 }
 function clearDen(){
+  chosenDen=null;
   get('denominator').removeAttribute('aria-invalid');
   const note=get('den-feedback'), text='Look for a positive multiple of both denominators.';
   if(note.textContent!==text) note.textContent=text;
@@ -44,6 +45,7 @@ get('den-form').addEventListener('submit',ev=>{
   const {kind}=commonDenominator(field.value,b,d);
   const notes={invalid:'Enter a positive whole number of up to four digits.', 'not-common':`That number is not a multiple of both ${b} and ${d}.`, least:'That is the smallest common denominator. Rename each fraction before adding.', common:'That works. It is a common denominator, even though there is a smaller one.'};
   if(kind==='invalid') field.setAttribute('aria-invalid','true'); else field.removeAttribute('aria-invalid');
+  chosenDen=(kind==='least'||kind==='common')?Number(field.value):null;
   get('den-feedback').textContent=notes[kind];
 });
 function isVisible(el){const r=el.getBoundingClientRect();return r.bottom<=innerHeight && r.top>=0}
@@ -51,7 +53,7 @@ function check(){
   const field=get('answer'),feedback=get('feedback');const r=parse(field.value);
   if(!r){field.setAttribute('aria-invalid','true');feedback.dataset.kind='invalid';feedback.innerHTML='<p class="eyebrow">CHECK YOUR FORMAT</p><p>Enter a whole number or a fraction such as 3/8. The denominator must be greater than zero.</p>';return;}
   field.removeAttribute('aria-invalid');
-  const result=diagnose(exercises[index].p,r,globalThis.FRACTION_MODEL);feedback.dataset.kind=result.kind;
+  const result=diagnose(exercises[index].p,r,globalThis.FRACTION_MODEL,chosenDen);feedback.dataset.kind=result.kind;
   if(result.kind==='correct') feedback.innerHTML='<p class="eyebrow">EXACT ARITHMETIC</p><h3>Correct.</h3><p>Your answer has the same value as the sum. You can go to the next problem.</p>';
   if(result.kind==='hint') feedback.innerHTML=`<p class="eyebrow">MODEL HINT · LIKELY PATTERN</p><h3>${result.pattern.name}</h3><p>${result.pattern.hint}</p>`;
   if(result.kind==='uncertain') feedback.innerHTML=`<p class="eyebrow">MODEL HELD BACK</p><h3>No clear single mistake</h3><p>${result.reason} Try rewriting both fractions using a common denominator.</p>`;

@@ -9,7 +9,7 @@
 @media(max-width:360px){.header-tag{white-space:normal;max-width:80px;text-align:right;line-height:1.2}}
 
 .den-step{margin:0 0 16px;padding:12px;border:1px solid #c4c9dc;border-radius:12px}.den-step summary{cursor:pointer;font-weight:650}.den-step form{margin-top:10px}.den-step p{margin:.5rem 0 0;font-size:.9rem}.den-step .reply input{min-width:0}.den-step .reply button{white-space:normal}
-.den-step .reply{grid-template-columns:minmax(0,1fr) auto}.den-step .reply button{text-align:center;padding-inline:.8rem;white-space:nowrap}@media(max-width:490px){.den-step .reply{grid-template-columns:1fr}.den-step .reply button{justify-self:start;padding-inline:0;text-align:left}}
+.den-step .reply{grid-template-columns:minmax(0,1fr) auto}.den-step .reply button{text-align:center;padding-inline:.8rem}@media(max-width:490px){.den-step .reply{grid-template-columns:1fr}.den-step .reply button{justify-self:start;padding-inline:0;text-align:left}}
 </style></head>
 <body>
 <div class="shell">
@@ -63,12 +63,15 @@ function commonDenominator(raw,b,d){
   if(n%b!==0 || n%d!==0) return {kind:'not-common'};
   return {kind:n===least?'least':'common'};
 }
-function equations([a,b,c,d]){
-  const common = b*d/gcd(b,d), x=a*(common/b), y=c*(common/d);
+function equations([a,b,c,d], denominator){
+  const least = b*d/gcd(b,d);
+  // a learner may choose any common multiple; grade their mistake at the denominator they used
+  const common = Number.isInteger(denominator) && denominator > 0 && denominator % b === 0 && denominator % d === 0 ? denominator : least;
+  const x=a*(common/b), y=c*(common/d);
   return {common,x,y,correct:[x+y,common], candidates:[[a+c,b+d],[a+c,common],[x+c,common],[a+y,common]]};
 }
-function features(p,r){
-  const {candidates,common}=equations(p);
+function features(p,r,denominator){
+  const {candidates,common}=equations(p,denominator);
   return [1,...candidates.flatMap(q=>[Number(eq(r,q)),Math.exp(-common*delta(r,q)),Number(r[1]===q[1])])];
 }
 function scores(weights, input){
@@ -90,11 +93,14 @@ function nearest(p,r){
   const match=candidates.map((q,i)=>q[1]===r[1]&&Math.abs(q[0]-r[0])===1?i:-1).filter(i=>i>=0);
   return match.length===1?match[0]:-1;
 }
-function diagnose(p,r,model){
-  const {correct,candidates}=equations(p);
+function diagnose(p,r,model,denominator){
+  const [a,b,c,d]=p;
+  const {correct,candidates}=equations(p,denominator);
   if(eq(correct,r)) return {kind:'correct'};
   if(candidates.filter(q=>eq(q,r)).length>1) return {kind:'uncertain',reason:'Your answer fits more than one shortcut. Check both fraction rewrites.'};
-  const score=scores(model.weights,features(p,r));
+  // repeating one of the starting fractions is not evidence of a scaling mistake
+  if(eq(r,[a,b])||eq(r,[c,d])) return {kind:'uncertain',reason:'That is one of the fractions you started with. Add the two fractions before you check.'};
+  const score=scores(model.weights,features(p,r,denominator));
   const ranked=score.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s); const [first,next] = ranked;
   const pick=candidates[first.i];
   const supported=pick&&(eq(pick,r)||(r[1]===pick[1]&&Math.abs(r[0]-pick[0])===1));
@@ -110,7 +116,7 @@ const exercises=[
 ];
 const get=id=>document.getElementById(id);
 const frac=(a,b)=>`<span class="fraction" aria-hidden="true"><span>${a}</span><span>${b}</span></span>`;
-let index=0;
+let index=0, chosenDen=null;
 function render(i,focus=false){
   index=(i+exercises.length)%exercises.length;
   const {p:[a,b,c,d],samples}=exercises[index];
@@ -125,7 +131,7 @@ function render(i,focus=false){
   get('answer').value='';get('answer').removeAttribute('aria-invalid');
   get('worked').hidden=true;get('worked').textContent='';get('show-work').textContent='Show a worked solution';get('show-work').setAttribute('aria-expanded','false');
   ready();
-  get('den-step').open=false; get('denominator').value=''; clearDen();
+  chosenDen=null; get('den-step').open=false; get('denominator').value=''; clearDen();
   if(focus)get('answer').focus({preventScroll:true});
 }
 function ready(){
@@ -136,6 +142,7 @@ function ready(){
   feedback.innerHTML='<p class="eyebrow">READY WHEN YOU ARE</p><p>What do you get when you add the two fractions?</p>';
 }
 function clearDen(){
+  chosenDen=null;
   get('denominator').removeAttribute('aria-invalid');
   const note=get('den-feedback'), text='Look for a positive multiple of both denominators.';
   if(note.textContent!==text) note.textContent=text;
@@ -148,6 +155,7 @@ get('den-form').addEventListener('submit',ev=>{
   const {kind}=commonDenominator(field.value,b,d);
   const notes={invalid:'Enter a positive whole number of up to four digits.', 'not-common':`That number is not a multiple of both ${b} and ${d}.`, least:'That is the smallest common denominator. Rename each fraction before adding.', common:'That works. It is a common denominator, even though there is a smaller one.'};
   if(kind==='invalid') field.setAttribute('aria-invalid','true'); else field.removeAttribute('aria-invalid');
+  chosenDen=(kind==='least'||kind==='common')?Number(field.value):null;
   get('den-feedback').textContent=notes[kind];
 });
 function isVisible(el){const r=el.getBoundingClientRect();return r.bottom<=innerHeight && r.top>=0}
@@ -155,7 +163,7 @@ function check(){
   const field=get('answer'),feedback=get('feedback');const r=parse(field.value);
   if(!r){field.setAttribute('aria-invalid','true');feedback.dataset.kind='invalid';feedback.innerHTML='<p class="eyebrow">CHECK YOUR FORMAT</p><p>Enter a whole number or a fraction such as 3/8. The denominator must be greater than zero.</p>';return;}
   field.removeAttribute('aria-invalid');
-  const result=diagnose(exercises[index].p,r,globalThis.FRACTION_MODEL);feedback.dataset.kind=result.kind;
+  const result=diagnose(exercises[index].p,r,globalThis.FRACTION_MODEL,chosenDen);feedback.dataset.kind=result.kind;
   if(result.kind==='correct') feedback.innerHTML='<p class="eyebrow">EXACT ARITHMETIC</p><h3>Correct.</h3><p>Your answer has the same value as the sum. You can go to the next problem.</p>';
   if(result.kind==='hint') feedback.innerHTML=`<p class="eyebrow">MODEL HINT · LIKELY PATTERN</p><h3>${result.pattern.name}</h3><p>${result.pattern.hint}</p>`;
   if(result.kind==='uncertain') feedback.innerHTML=`<p class="eyebrow">MODEL HELD BACK</p><h3>No clear single mistake</h3><p>${result.reason} Try rewriting both fractions using a common denominator.</p>`;

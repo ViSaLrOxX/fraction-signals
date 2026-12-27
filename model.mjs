@@ -22,12 +22,15 @@ export function commonDenominator(raw,b,d){
   if(n%b!==0 || n%d!==0) return {kind:'not-common'};
   return {kind:n===least?'least':'common'};
 }
-export function equations([a,b,c,d]){
-  const common = b*d/gcd(b,d), x=a*(common/b), y=c*(common/d);
+export function equations([a,b,c,d], denominator){
+  const least = b*d/gcd(b,d);
+  // a learner may choose any common multiple; grade their mistake at the denominator they used
+  const common = Number.isInteger(denominator) && denominator > 0 && denominator % b === 0 && denominator % d === 0 ? denominator : least;
+  const x=a*(common/b), y=c*(common/d);
   return {common,x,y,correct:[x+y,common], candidates:[[a+c,b+d],[a+c,common],[x+c,common],[a+y,common]]};
 }
-export function features(p,r){
-  const {candidates,common}=equations(p);
+export function features(p,r,denominator){
+  const {candidates,common}=equations(p,denominator);
   return [1,...candidates.flatMap(q=>[Number(eq(r,q)),Math.exp(-common*delta(r,q)),Number(r[1]===q[1])])];
 }
 export function scores(weights, input){
@@ -49,11 +52,14 @@ export function nearest(p,r){
   const match=candidates.map((q,i)=>q[1]===r[1]&&Math.abs(q[0]-r[0])===1?i:-1).filter(i=>i>=0);
   return match.length===1?match[0]:-1;
 }
-export function diagnose(p,r,model){
-  const {correct,candidates}=equations(p);
+export function diagnose(p,r,model,denominator){
+  const [a,b,c,d]=p;
+  const {correct,candidates}=equations(p,denominator);
   if(eq(correct,r)) return {kind:'correct'};
   if(candidates.filter(q=>eq(q,r)).length>1) return {kind:'uncertain',reason:'Your answer fits more than one shortcut. Check both fraction rewrites.'};
-  const score=scores(model.weights,features(p,r));
+  // repeating one of the starting fractions is not evidence of a scaling mistake
+  if(eq(r,[a,b])||eq(r,[c,d])) return {kind:'uncertain',reason:'That is one of the fractions you started with. Add the two fractions before you check.'};
+  const score=scores(model.weights,features(p,r,denominator));
   const ranked=score.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s); const [first,next] = ranked;
   const pick=candidates[first.i];
   const supported=pick&&(eq(pick,r)||(r[1]===pick[1]&&Math.abs(r[0]-pick[0])===1));

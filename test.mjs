@@ -5,11 +5,20 @@ import {gcd, simplify, parse, equations, features, scores, diagnose, baseline} f
 const model=globalThis.FRACTION_MODEL;
 for(const [value,parsed] of [['7/12',[7,12]], [' 14 / 24 ',[14,24]], ['3',[3,1]], ['0/1',[0,1]], ['1/0',null], ['5.5',null], ['a/b',null], ['-3/5',null], ['<b>1/2',null], ['12345/2',null]]) assert.deepEqual(parse(value),parsed);
 const problem=[1,3,1,4];
-[ [[2,7],'hint',0], [[3,7],'hint',0], [[2,5],'uncertain',undefined], [[14,24],'correct',undefined], [[2,12],'hint',1],[[5,12],'hint',2],[[4,12],'hint',3] ].forEach(([answer,kind,label])=>{
+[ [[2,7],'hint',0], [[3,7],'hint',0], [[2,5],'uncertain',undefined], [[14,24],'correct',undefined], [[2,12],'hint',1],[[5,12],'hint',2],
+  // 4/12 equals 1/3, the first addend: the same value is both the left-only shortcut and a copied addend,
+  // so the evidence is genuinely ambiguous and the app abstains
+  [[4,12],'uncertain',undefined] ].forEach(([answer,kind,label])=>{
   const d=diagnose(problem,answer,model);assert.equal(d.kind,kind);assert.equal(d.label,label);
 });
 assert.equal(baseline(problem,[3,7]),-1);
 assert.match(diagnose([1,4,1,2],[2,4],model).reason,/more than one/);
+assert.match(diagnose([1,2,1,3],[1,2],model).reason,/started with/);
+assert.equal(diagnose([1,2,1,3],[1,2],model).kind,'uncertain');
+assert.equal(diagnose([1,2,1,3],[2,12],model,12).kind,'hint');
+assert.equal(diagnose([1,2,1,3],[2,12],model,12).label,1);
+assert.equal(diagnose([1,2,1,3],[2,12],model).kind,'uncertain');
+assert.equal(diagnose([1,2,1,3],[6,12],model,12).kind,'uncertain');
 let eqCount=0;
 for(let b=2;b<=15;b++)for(let d=2;d<=15;d++)for(let a=1;a<b;a++)for(let c=1;c<d;c++){
  const p=[a,b,c,d], e=equations(p), [n,v]=simplify(e.correct);

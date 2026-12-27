@@ -6,6 +6,15 @@ An offline fraction-addition practice lab for the ForgeHacks AI + Education trac
 
 The optional common-denominator check accepts both the smallest and larger valid common multiples, without revealing the sum or changing model scoring. Editing clears stale final-answer feedback and switching exercises clears both fields.
 
+## Version 3
+
+Two changes, both from an independent review of the hint model.
+
+- **Repeating a starting fraction is not a scaling mistake.** Typing one of the two addends as the answer used to earn a confident hint, because the value can coincide with a shortcut answer: for 1/2 + 1/3 the answer 1/2 is exactly the "rescaled only the right numerator" candidate. The app now abstains and says the answer is one of the fractions you started with. Where the same value also fits more than one shortcut, the ambiguity message still wins, so the behaviour on 1/4 + 1/2 with 2/4 is unchanged.
+- **The learner's own denominator is used.** If the learner picks a valid common multiple in the optional step, the shortcut candidates are rebuilt at that denominator instead of the least one. Picking 12 for 1/3 + 1/4 and answering 5/12 now names "resizing only the first numerator"; before, the answer matched none of the candidates built on 12's least multiple and the app abstained.
+
+Note that 4/12 on 1/3 + 1/4 now abstains: it is the left-numerator-only shortcut and also exactly the first addend, so the evidence is genuinely ambiguous.
+
 ## Run in 15 seconds
 
 Unzip the folder and open **`index.html`** in a browser. No server, API key, account, dependencies or internet connection are needed to use it. Try `3/7` on Problem 1 to see the hint for a likely add-the-denominators mistake plus a counting slip; then try `7/12` or `14/24`. Try `2/4` on Problem 2 to see why the model refuses to guess. Open the worked solution separately if you want it.
