@@ -7,4 +7,4 @@
 @media(max-width:360px){.header-tag{white-space:normal;max-width:80px;text-align:right;line-height:1.2}}
 
 .den-step{margin:0 0 16px;padding:12px;border:1px solid #c4c9dc;border-radius:12px}.den-step summary{cursor:pointer;font-weight:650}.den-step form{margin-top:10px}.den-step p{margin:.5rem 0 0;font-size:.9rem}.den-step .reply input{min-width:0}.den-step .reply button{white-space:normal}
-.den-step .reply{grid-template-columns:minmax(0,1fr) auto}.den-step .reply button{text-align:center;padding-inline:.8rem}@media(max-width:490px){.den-step .reply{grid-template-columns:1fr}.den-step .reply button{justify-self:start;padding-inline:0;text-align:left}}
+.den-step .reply{grid-template-columns:minmax(0,1fr) auto}.den-step .reply button{text-align:center;padding-inline:.8rem;white-space:nowrap}@media(max-width:490px){.den-step .reply{grid-template-columns:1fr}.den-step .reply button{justify-self:start;padding-inline:0;text-align:left}}
